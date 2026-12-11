@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local logs and experiment outputs
+*.log
+logs/
+mlruns/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Raw and intermediate datasets: keep local, do not upload to GitHub
+data/raw/
+data/interim/
+data/processed/
+data/final/
+data/external/
+
+# Research source archives and original downloaded resources
+archive/
+semeval2025_task7_data/
+Multilingual_Crosslingual_github/
+
+# Keep folder placeholders where needed
+!data/**/README.md
+!archive/README.md
