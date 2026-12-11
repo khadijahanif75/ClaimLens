@@ -34,13 +34,6 @@ checkpoints/
 *.bin
 *.safetensors
 
-# Raw and intermediate datasets: keep local, do not upload to GitHub
-data/raw/
-data/interim/
-data/processed/
-data/final/
-data/external/
-
 # Research source archives and original downloaded resources
 archive/
 semeval2025_task7_data/
