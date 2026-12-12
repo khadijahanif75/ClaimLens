@@ -1,0 +1,30 @@
+
+{
+  "required_columns": [
+    "fact_check_id",
+    "claim_text",
+    "language"
+  ],
+  "optional_columns": [
+    "title",
+    "article_text",
+    "verdict",
+    "publisher",
+    "source_url",
+    "published_at",
+    "original_id",
+    "source_dataset",
+    "split"
+  ],
+  "valid_languages": [
+    "eng",
+    "urd",
+    "roman_urdu"
+  ],
+  "valid_splits": [
+    "train",
+    "dev",
+    "test",
+    "unassigned"
+  ]
+}
