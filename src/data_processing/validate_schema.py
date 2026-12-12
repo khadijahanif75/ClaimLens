@@ -1,39 +1,29 @@
 
 from pathlib import Path
 import argparse
+import json
 import pandas as pd
 
 
-# Common ClaimLens dataset schema
-REQUIRED_COLUMNS = [
-    "fact_check_id",
-    "claim_text",
-    "language"
-]
+def load_schema():
+    project_root = Path(__file__).resolve().parents[2]
+    schema_path = project_root / "config" / "dataset_schema.json"
 
-OPTIONAL_COLUMNS = [
-    "title",
-    "article_text",
-    "verdict",
-    "publisher",
-    "source_url",
-    "published_at",
-    "original_id",
-    "source_dataset",
-    "split"
-]
+    with open(schema_path, "r", encoding="utf-8") as file:
+        schema = json.load(file)
 
-VALID_LANGUAGES = {"eng", "urd", "roman_urdu"}
-VALID_SPLITS = {"train", "dev", "test", "unassigned"}
+    return schema
 
 
-def validate_dataset(df):
+def validate_dataset(df, schema):
     errors = []
     warnings = []
 
     # 1. Check required columns
+    required_columns = schema["required_columns"]
+
     missing_columns = [
-        col for col in REQUIRED_COLUMNS
+        col for col in required_columns
         if col not in df.columns
     ]
 
@@ -42,24 +32,18 @@ def validate_dataset(df):
         return errors, warnings
 
     # 2. Check missing values
-    for col in REQUIRED_COLUMNS:
+    for col in required_columns:
         missing = df[col].isna().sum()
 
         if missing > 0:
-            errors.append(
-                f"{col}: {missing} missing values"
-            )
+            errors.append(f"{col}: {missing} missing values")
 
     # 3. Check empty text and IDs
     for col in ["fact_check_id", "claim_text"]:
-        empty = (
-            df[col].astype("string").str.strip().eq("").sum()
-        )
+        empty = df[col].astype("string").str.strip().eq("").sum()
 
         if empty > 0:
-            errors.append(
-                f"{col}: {empty} empty values"
-            )
+            errors.append(f"{col}: {empty} empty values")
 
     # 4. Check duplicate IDs
     duplicate_ids = df["fact_check_id"].duplicated().sum()
@@ -70,9 +54,11 @@ def validate_dataset(df):
         )
 
     # 5. Check language codes
+    valid_languages = set(schema["valid_languages"])
+
     invalid_languages = (
         set(df["language"].dropna().unique())
-        - VALID_LANGUAGES
+        - valid_languages
     )
 
     if invalid_languages:
@@ -82,9 +68,11 @@ def validate_dataset(df):
 
     # 6. Check split values, if column exists
     if "split" in df.columns:
+        valid_splits = set(schema["valid_splits"])
+
         invalid_splits = (
             set(df["split"].dropna().unique())
-            - VALID_SPLITS
+            - valid_splits
         )
 
         if invalid_splits:
@@ -121,6 +109,7 @@ def main():
         print(f"File not found: {file_path}")
         return
 
+    schema = load_schema()
     df = pd.read_csv(file_path)
 
     print("\nCLAIMLENS DATASET VALIDATION")
@@ -128,7 +117,7 @@ def main():
     print(f"Total records: {len(df)}")
     print(f"Total columns: {len(df.columns)}")
 
-    errors, warnings = validate_dataset(df)
+    errors, warnings = validate_dataset(df, schema)
 
     print("\nERRORS:")
     if errors:

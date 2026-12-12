@@ -1,4 +1,0 @@
-fact_check_id,claim_text,language,source_url,split
-CL001,Example English claim,eng,https://example.com/1,train
-CL002,Example Urdu claim,urd,https://example.com/2,dev
-CL003,Example Roman Urdu claim,roman_urdu,https://example.com/3,test
