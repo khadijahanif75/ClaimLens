@@ -1,44 +1,9 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyd
-.Python
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Virtual environments
 .venv/
-venv/
-env/
-
-# Secrets and local environment
+__pycache__/
+*.pyc
 .env
-.env.*
-!.env.example
-
-# IDE / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Local logs and experiment outputs
-*.log
-logs/
-mlruns/
-outputs/
-checkpoints/
-*.pt
-*.pth
-*.bin
-*.safetensors
-
-# Research source archives and original downloaded resources
-archive/
-semeval2025_task7_data/
-Multilingual_Crosslingual_github/
-
-# Keep folder placeholders where needed
-!data/**/README.md
-!archive/README.md
+~$*
+data/raw/
+data/processed/*
+!data/processed/urdu_english_links.csv
+!data/processed/*check*.csv
