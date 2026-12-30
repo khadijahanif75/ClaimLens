@@ -1,44 +1,46 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyd
-.Python
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Virtual environments
+# Python environments and caches
 .venv/
 venv/
 env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Secrets and local environment
 .env
 .env.*
 !.env.example
 
-# IDE / OS
+# Editors and operating system files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+~$*
 
-# Local logs and experiment outputs
-*.log
-logs/
-mlruns/
-outputs/
-checkpoints/
-*.pt
-*.pth
-*.bin
-*.safetensors
+# Raw source datasets are local inputs by default
+/data/raw/*
+!/data/raw/.gitkeep
 
-# Research source archives and original downloaded resources
-archive/
-semeval2025_task7_data/
-Multilingual_Crosslingual_github/
+# Processed corpora and generated link proposals
+/data/processed/*
+!/data/processed/.gitkeep
+!/data/processed/urdu_english_links.csv
+!/data/processed/*check*.csv
+!/data/processed/review_roman_matches.csv
 
-# Keep folder placeholders where needed
-!data/**/README.md
-!archive/README.md
+# Generated final vectors and local model checkpoint
+/data/final/*.npy
+/models/e5-claimlens/
+
+# Generated evaluation reports and candidate dumps. Keep curated manual inputs/reviews.
+/evaluation/*.csv
+!/evaluation/handmade_posts.csv
+!/evaluation/post_labeling.csv
+!/evaluation/post_check.csv
+!/evaluation/link_check_low_200_checked.csv
+!/evaluation/recovered_check_100_checked.csv
+!/evaluation/match_check_50.csv
