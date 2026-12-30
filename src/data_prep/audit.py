@@ -1,5 +1,5 @@
 import pandas as pd
-from common import RAW, EVAL, LANGS, match_key
+from src.common import RAW, EVAL, LANGS, match_key
 
 rows = []
 for lang in LANGS:

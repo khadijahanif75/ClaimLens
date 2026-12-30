@@ -1,6 +1,6 @@
 import shutil
 import pandas as pd
-from common import PROCESSED
+from src.common import PROCESSED
 
 links = pd.read_csv(PROCESSED / "urdu_english_links_expanded.csv")
 

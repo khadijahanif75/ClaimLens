@@ -1,5 +1,5 @@
 import pandas as pd
-from common import RAW, PROCESSED, LANGS, normalize, match_key
+from src.common import RAW, PROCESSED, LANGS, normalize, match_key
 
 for lang in LANGS:
     df = pd.read_csv(RAW / f"fact_checks_{lang}.csv")

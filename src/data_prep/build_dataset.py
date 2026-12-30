@@ -1,5 +1,5 @@
 import pandas as pd
-from common import PROCESSED, FINAL, SEED
+from src.common import PROCESSED, FINAL, SEED
 
 N_GROUPS = 10000
 

@@ -1,5 +1,5 @@
 import pandas as pd
-from common import FINAL
+from src.common import FINAL
 
 data = pd.read_csv(FINAL / "groups_wide.csv")
 columns = ["group_id", "english", "urdu", "roman_urdu", "split", "publisher", "year", "source_url"]

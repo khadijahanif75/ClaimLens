@@ -2,7 +2,7 @@ import re
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
-from common import PROCESSED, SEED
+from src.common import PROCESSED, SEED
 
 THRESHOLD = 0.6
 URDU = dict(zip("ابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنںوہھیےۃة",
